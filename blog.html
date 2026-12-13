@@ -3,27 +3,320 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Blog</title>
+  <meta name="description" content="Learn how to format JSON online and convert JSON samples into C# classes with practical examples." />
+  <title>Developer Blog: JSON Formatting &amp; C# | Bivzy</title>
   <style>
-    
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+    html {
+      scroll-behavior: smooth;
+    }
+    body {
+      background: #0a0a0a;
+      color: #f5f5f5;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      line-height: 1.7;
+      padding: 0 20px;
+    }
+    .container {
+      max-width: 1000px;
+      margin: 0 auto;
+    }
+    header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 12px;
+      padding: 24px 0;
+      border-bottom: 1px solid #222;
+    }
+    .logo {
+      color: #ff9800;
+      font-size: 1.5rem;
+      font-weight: 700;
+      text-decoration: none;
+    }
+    nav {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 18px;
+    }
+    nav a {
+      color: #ccc;
+      font-size: 0.95rem;
+      text-decoration: none;
+    }
+    nav a:hover, nav a.active {
+      color: #ff9800;
+    }
+    main {
+      max-width: 800px;
+      margin: 0 auto;
+    }
+    .page-intro {
+      padding: 48px 0 24px;
+    }
+    h1 {
+      margin-bottom: 10px;
+      font-size: clamp(2rem, 5vw, 2.6rem);
+      line-height: 1.2;
+    }
+    .page-intro p, .article-meta {
+      color: #aaa;
+    }
+    .article-index {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px 20px;
+      margin: 12px 0 32px;
+      padding: 18px 22px;
+      background: #141414;
+      border: 1px solid #262626;
+      border-radius: 10px;
+    }
+    .article-index a, article a {
+      color: #ffb74d;
+    }
+    article {
+      margin: 24px 0 40px;
+      padding: 28px;
+      background: #111;
+      border: 1px solid #262626;
+      border-radius: 10px;
+      scroll-margin-top: 20px;
+    }
+    article h2 {
+      margin: 0 0 8px;
+      font-size: clamp(1.6rem, 4vw, 2rem);
+      line-height: 1.3;
+    }
+    article h3 {
+      margin: 28px 0 8px;
+      font-size: 1.2rem;
+    }
+    article p, article ul, article ol {
+      margin: 12px 0;
+      color: #d0d0d0;
+    }
+    article ul, article ol {
+      padding-left: 24px;
+    }
+    article li {
+      margin: 6px 0;
+    }
+    pre {
+      overflow-x: auto;
+      margin: 16px 0;
+      padding: 16px;
+      border: 1px solid #2a2a2a;
+      border-radius: 7px;
+      background: #080808;
+      color: #e5e5e5;
+      font: 0.92rem/1.6 "Fira Code", Consolas, monospace;
+    }
+    code {
+      font-family: "Fira Code", Consolas, monospace;
+    }
+    p code, li code {
+      padding: 2px 5px;
+      border-radius: 4px;
+      background: #222;
+      color: #ffcc80;
+    }
+    .callout {
+      margin: 18px 0;
+      padding: 14px 16px;
+      border-left: 3px solid #ff9800;
+      background: #19150f;
+      color: #ddd;
+    }
+    .tool-link {
+      display: inline-block;
+      margin-top: 12px;
+      padding: 10px 15px;
+      border-radius: 6px;
+      background: #ff9800;
+      color: #111;
+      font-weight: 700;
+      text-decoration: none;
+    }
+    .tool-link:hover {
+      background: #e68900;
+    }
+    footer {
+      margin-top: 48px;
+      padding: 24px 0;
+      border-top: 1px solid #222;
+      color: #777;
+      font-size: 0.9rem;
+      text-align: center;
+    }
+    @media (max-width: 600px) {
+      body {
+        padding: 0 14px;
+      }
+      header {
+        align-items: flex-start;
+      }
+      nav {
+        width: 100%;
+        gap: 10px 16px;
+      }
+      article {
+        padding: 20px 16px;
+      }
+    }
   </style>
 </head>
 <body>
-  <header>
-  <nav>
-    <a href="index.html">Home</a>
-    <a href="about.html">About Us</a>
-    <a href="projects.html">Projects</a>
-    <a href="blog.html">Blog</a>
-    <a href="contact.html">Contact</a>
-  </nav>
-</header>
-<h1>Blog Posts</h1>
-<ul>
-  <li><a href="#">Optimizing Async APIs in .NET</a> – Oct 2025</li>
-  <li><a href="#">Top 5 Angular Tips for Developers</a> – Sep 2025</li>
-  <li><a href="#">SQL Query Optimization Tricks</a> – Aug 2025</li>
-</ul>
+  <div class="container">
+    <header>
+      <a href="index.html" class="logo">Bivzy</a>
+      <nav aria-label="Main navigation">
+        <a href="index.html">Home</a>
+        <a href="projects.html">Products</a>
+        <a href="blog.html" class="active" aria-current="page">Blog</a>
+        <a href="about.html">About Us</a>
+        <a href="contact.html">Contact</a>
+      </nav>
+    </header>
 
+    <main>
+      <section class="page-intro">
+        <h1>Bivzy Developer Blog</h1>
+        <p>Practical guides for working with JSON and .NET development tools.</p>
+      </section>
+
+      <nav class="article-index" aria-label="Articles">
+        <a href="#free-json-formatter">Free JSON Formatter Online</a>
+        <a href="#json-to-csharp">How to Convert JSON to C# Classes</a>
+      </nav>
+
+      <article id="free-json-formatter">
+        <p class="article-meta">Developer Tools · JSON</p>
+        <h2>Free JSON Formatter Online</h2>
+        <p>
+          JSON is a common format for API responses, configuration files, and data exchange. Compact JSON is
+          efficient to transmit, but a long single-line response can be difficult to inspect. A JSON formatter
+          adds indentation and line breaks so the structure is easier to read.
+        </p>
+
+        <h3>What does a JSON formatter do?</h3>
+        <p>
+          A formatter parses JSON text and writes it back in a consistent, readable layout. For example, this
+          compact object:
+        </p>
+        <pre><code>{"user":{"name":"Asha","active":true},"roles":["editor","reviewer"]}</code></pre>
+        <p>can be displayed with each object and array level clearly separated:</p>
+        <pre><code>{
+  "user": {
+    "name": "Asha",
+    "active": true
+  },
+  "roles": [
+    "editor",
+    "reviewer"
+  ]
+}</code></pre>
+        <p>
+          Pretty-printing changes whitespace for readability, not the intended JSON values. Minifying does the
+          reverse by removing unnecessary whitespace. A formatter also parses the input, so malformed JSON
+          can be reported instead of silently presented as valid data.
+        </p>
+
+        <h3>How to format JSON online</h3>
+        <ol>
+          <li>Copy the JSON text from a file, API response, or development tool.</li>
+          <li>Open the <a href="https://format.bivzy.com/json-formatter">Bivzy JSON Formatter</a>.</li>
+          <li>Paste the content into the input editor and choose <strong>Format / Beautify</strong>.</li>
+          <li>Review the formatted output, then copy or download it.</li>
+        </ol>
+
+        <h3>Common JSON errors to check</h3>
+        <ul>
+          <li>Property names and string values must use double quotes.</li>
+          <li>Remove trailing commas after the final item in an object or array.</li>
+          <li>Use <code>true</code>, <code>false</code>, and <code>null</code> in lowercase.</li>
+          <li>Make sure every opening brace and bracket has a matching closing character.</li>
+        </ul>
+
+        <div class="callout">
+          JSON can contain API keys, personal information, or other secrets. Use tools you trust and avoid
+          pasting sensitive production data into websites. Bivzy Format processes formatting in your browser.
+        </div>
+        <a class="tool-link" href="https://format.bivzy.com/json-formatter">Try the free JSON formatter</a>
+      </article>
+
+      <article id="json-to-csharp">
+        <p class="article-meta">.NET · JSON</p>
+        <h2>How to Convert JSON to C# Classes</h2>
+        <p>
+          When a .NET application consumes a JSON API, C# model classes make it easier to work with the response
+          using typed properties. You can write these classes by hand or generate a starting point from a
+          representative JSON sample.
+        </p>
+
+        <h3>Start with a representative JSON sample</h3>
+        <p>
+          Include the fields and nesting your application needs. For example, an API might return:
+        </p>
+        <pre><code>{
+  "id": 42,
+  "name": "Asha",
+  "isActive": true,
+  "address": {
+    "city": "Pune"
+  }
+}</code></pre>
+        <p>
+          A converter can infer common C# types such as <code>int</code>, <code>string</code>, and
+          <code>bool</code>, and create a nested class for the <code>address</code> object.
+        </p>
+
+        <h3>Generate C# classes with Bivzy Format</h3>
+        <ol>
+          <li>Open the <a href="https://format.bivzy.com/json-to-csharp">JSON to C# converter</a>.</li>
+          <li>Paste a valid JSON object or an array of objects into the input editor.</li>
+          <li>Choose whether generated properties should include <code>[JsonPropertyName]</code> attributes.</li>
+          <li>Select <strong>Generate C# Classes</strong>, then review and copy or download the result.</li>
+        </ol>
+        <p>
+          The attributes are useful when the JSON property name differs from the C# property name, or when you
+          want to make the mapping explicit for <code>System.Text.Json</code>.
+        </p>
+
+        <h3>Review generated code before using it</h3>
+        <p>
+          Generated classes are a starting point, not a substitute for checking the API contract. Compare the
+          output with real responses and pay particular attention to:
+        </p>
+        <ul>
+          <li><strong>Optional fields:</strong> decide how missing or <code>null</code> values should be represented.</li>
+          <li><strong>Arrays with varied items:</strong> use samples that show the fields your application expects.</li>
+          <li><strong>Numbers:</strong> verify integer ranges and decimal precision against the source API.</li>
+          <li><strong>Date and time strings:</strong> confirm the expected format and timezone handling.</li>
+          <li><strong>Nested names:</strong> check generated class and property names for clarity and conflicts.</li>
+        </ul>
+        <p>
+          After reviewing the classes, deserialize a sample response in a test and confirm the values map as
+          expected. This catches mismatches early, before the models are used throughout the application.
+        </p>
+
+        <div class="callout">
+          A single JSON example cannot reveal every possible shape of an API response. Include representative
+          records and keep the generated models aligned with the API's documented schema.
+        </div>
+        <a class="tool-link" href="https://format.bivzy.com/json-to-csharp">Convert JSON to C#</a>
+      </article>
+    </main>
+
+    <footer>
+      <p>&copy; 2026 Bivzy. Built with .NET, Angular &amp; SQL.</p>
+    </footer>
+  </div>
 </body>
 </html>
