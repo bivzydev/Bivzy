@@ -3,13 +3,13 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <meta name="description" content="Learn how to format JSON online and convert JSON samples into C# classes with practical examples." />
-  <title>Developer Blog: JSON Formatting &amp; C# | Bivzy</title>
+  <meta name="description" content="Practical guides to GST invoicing, webhook testing, JSON formatting, and .NET developer tools from Bivzy." />
+  <title>Bivzy Blog: GST Invoices, Webhooks &amp; Developer Tools</title>
   <link rel="canonical" href="https://bivzy.com/blog.html">
   <meta property="og:type" content="article">
   <meta property="og:site_name" content="Bivzy">
-  <meta property="og:title" content="Developer Blog: JSON Formatting &amp; C# | Bivzy">
-  <meta property="og:description" content="Learn how to format JSON online and convert JSON samples into C# classes with practical examples.">
+  <meta property="og:title" content="Bivzy Blog: GST Invoices, Webhooks &amp; Developer Tools">
+  <meta property="og:description" content="Practical guides to GST invoicing, webhook testing, JSON formatting, and .NET developer tools from Bivzy.">
   <meta property="og:url" content="https://bivzy.com/blog.html">
   <meta name="twitter:card" content="summary">
   <style>
@@ -195,12 +195,14 @@
     <main>
       <section class="page-intro">
         <h1>Bivzy Developer Blog</h1>
-        <p>Practical guides for working with JSON and .NET development tools.</p>
+        <p>Practical guides for everyday business workflows and developer tools.</p>
       </section>
 
       <nav class="article-index" aria-label="Articles">
         <a href="#free-json-formatter">Free JSON Formatter Online</a>
         <a href="#json-to-csharp">How to Convert JSON to C# Classes</a>
+        <a href="#gst-invoice-guide">A Practical Guide to Creating GST Invoices</a>
+        <a href="#webhook-testing-guide">How to Test and Debug Webhooks</a>
       </nav>
 
       <article id="free-json-formatter">
@@ -318,6 +320,106 @@
           records and keep the generated models aligned with the API's documented schema.
         </div>
         <a class="tool-link" href="https://format.bivzy.com/json-to-csharp">Convert JSON to C#</a>
+      </article>
+
+      <article id="gst-invoice-guide">
+        <p class="article-meta">Small Business · GST Invoicing</p>
+        <h2>A Practical Guide to Creating GST Invoices</h2>
+        <p>
+          A clear invoice helps both sides understand what was supplied, how much is due, and how tax was
+          calculated. For an Indian business registered under GST, preparing an invoice also means checking
+          that the business, customer, item, and tax details are accurate before sharing the document.
+        </p>
+
+        <h3>Information to prepare before creating an invoice</h3>
+        <ul>
+          <li>Your business name, address, state, and GSTIN where applicable.</li>
+          <li>The customer's name, billing address, state, and GSTIN when relevant.</li>
+          <li>A unique invoice number and the invoice date.</li>
+          <li>A description for each product or service, its HSN or SAC code, quantity, and rate.</li>
+          <li>The applicable GST rate and the resulting tax and total amounts.</li>
+        </ul>
+        <p>
+          Keep invoice numbers consistent with your own bookkeeping process. Confirm that item descriptions,
+          codes, tax rates, and customer details match the transaction and your current tax obligations.
+        </p>
+
+        <h3>Understand the place-of-supply details</h3>
+        <p>
+          In a typical domestic sale, whether the transaction is intra-state or inter-state affects how GST
+          is presented. Bivzy Invoice compares the selected seller and customer states to show the applicable
+          calculation format: CGST with SGST for intra-state transactions, or IGST for inter-state
+          transactions. Check the transaction-specific rules before issuing an invoice; tax treatment can
+          depend on more than the state selection alone.
+        </p>
+
+        <h3>Create, review, and save the invoice</h3>
+        <ol>
+          <li>Open <a href="https://invoice.bivzy.com">Bivzy Invoice</a> and enter the invoice number and date.</li>
+          <li>Fill in the seller and customer details, including their states.</li>
+          <li>Add each item or service with its HSN/SAC code, quantity, rate, and GST rate.</li>
+          <li>Review the calculated subtotal, tax breakdown, notes, and final amount.</li>
+          <li>Download a PDF or use Print, then check the saved document before sending it.</li>
+        </ol>
+        <p>
+          You can prepare an invoice without signing in. Guest business details are kept in that browser.
+          Signing in lets you save invoices and sync the seller profile with your account's business
+          workspace, so use an account when you need online invoice history.
+        </p>
+
+        <div class="callout">
+          An invoice generator helps organize information and calculations; it does not determine your legal
+          tax obligations. Verify the applicable GST rules and invoice requirements with a qualified advisor
+          when needed.
+        </div>
+        <a class="tool-link" href="https://invoice.bivzy.com">Create a GST invoice with Bivzy</a>
+      </article>
+
+      <article id="webhook-testing-guide">
+        <p class="article-meta">Developer Tools · Webhooks · API Testing</p>
+        <h2>How to Test and Debug Webhooks</h2>
+        <p>
+          Webhooks let a service send an HTTP request to your application when an event occurs, such as a
+          payment update or a repository change. When an integration is not behaving as expected, the first
+          challenge is seeing exactly what the sender delivered. A webhook inspector gives you a temporary
+          destination where you can review requests before connecting the sender to your application.
+        </p>
+
+        <h3>Inspect the request before debugging your handler</h3>
+        <p>
+          Start by copying a test endpoint into the webhook settings of the service you are integrating.
+          Trigger a test event, then inspect the captured method, path, query parameters, headers, and request
+          body. Compare the payload with the provider's event documentation and check that your application
+          handles optional fields, unexpected values, and retries.
+        </p>
+
+        <h3>A simple webhook testing workflow</h3>
+        <ol>
+          <li>Open <a href="https://hooks.bivzy.com">Bivzy Hooks</a> and copy your temporary endpoint URL.</li>
+          <li>Set that URL as the destination in your provider's webhook settings.</li>
+          <li>Send a test event from the provider, or use the page's test request button.</li>
+          <li>Inspect the event's headers, query string, and payload in the request detail panel.</li>
+          <li>Use browser replay to send a selected request to a local receiver, then review its response.</li>
+        </ol>
+        <p>
+          Browser replay is restricted to loopback addresses such as <code>localhost</code> and requires the
+          local receiver to allow the page through CORS. Authorization, cookie, and signature headers are
+          omitted from captured headers or replay by default; enable sensitive headers only when you have a
+          specific, safe test case.
+        </p>
+
+        <h3>Choose temporary or permanent endpoints</h3>
+        <p>
+          A temporary endpoint works without an account and retains up to the latest 50 requests. Its history
+          expires 24 hours after the last request. For ongoing integrations, Bivzy Hooks Pro offers permanent
+          endpoints with 30-day event history and team features.
+        </p>
+
+        <div class="callout">
+          Treat webhook URLs and captured payloads as sensitive test data. Use provider test mode and sample
+          records; avoid sending real credentials or personal information to a debugging endpoint.
+        </div>
+        <a class="tool-link" href="https://hooks.bivzy.com">Inspect a webhook with Bivzy Hooks</a>
       </article>
     </main>
 
