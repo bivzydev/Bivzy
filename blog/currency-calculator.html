@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Learn how to convert between currencies using a manually supplied exchange rate, with a worked example and rate-checking tips.">
+  <title>How to Convert Currency With an Exchange Rate | Bivzy</title>
+  <link rel="canonical" href="https://bivzy.com/blog/currency-calculator.html">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Bivzy">
+  <meta property="og:title" content="How to Convert Currency With an Exchange Rate">
+  <meta property="og:description" content="A practical guide to base currencies, manual exchange rates, and calculating a conversion without assuming a live quote.">
+  <meta property="og:url" content="https://bivzy.com/blog/currency-calculator.html">
+  <meta name="twitter:card" content="summary">
+  <meta name="twitter:title" content="How to Convert Currency With an Exchange Rate">
+  <meta name="twitter:description" content="A practical guide to base currencies, manual exchange rates, and calculating a conversion without assuming a live quote.">
+  <link rel="stylesheet" href="../assets/css/blog-article.css">
+</head>
+<body>
+  <div class="container">
+    <header class="site-header">
+      <a class="logo" href="../index.html">Bivzy</a>
+      <nav aria-label="Main navigation">
+        <a href="../index.html">Home</a>
+        <a href="../projects.html">Products</a>
+        <a href="../blog.html">Blog</a>
+        <a href="../about.html">About Us</a>
+      </nav>
+    </header>
+    <main>
+      <nav class="breadcrumbs" aria-label="Breadcrumb">
+        <a href="../index.html">Home</a> &rsaquo; <a href="../blog.html">Blog</a> &rsaquo; Currency Calculator
+      </nav>
+      <article>
+        <p class="article-meta">Calculators · Currency · Published <time datetime="2026-12-28">December 28, 2026</time></p>
+        <h1>How to Convert Currency With an Exchange Rate</h1>
+        <p class="lede">A currency conversion is only as current and useful as the rate you use. Learn how to apply a quoted rate and how to avoid mixing up its base and quote currencies.</p>
+
+        <h2>Read the exchange rate direction</h2>
+        <p>An exchange rate states how much of one currency corresponds to one unit of another. Always read the direction. If a quote says 1 USD = 0.92 EUR, then 1 US dollar buys 0.92 euros at that quoted rate. The inverse quote is not 0.92; it is approximately 1 / 0.92 USD for each euro.</p>
+
+        <h2>Convert through a shared base currency</h2>
+        <p>If rates are both expressed against the same base currency, convert the source amount back to the base and then into the target:</p>
+        <p><code>target amount = source amount / source rate &times; target rate</code></p>
+        <p>For example, suppose the selected base is USD, 1 USD = 0.92 EUR, and 1 USD = 83 INR. To convert 100 EUR to INR, calculate 100 / 0.92 &times; 83, which is about 9,021.74 INR before any fees or rounding.</p>
+
+        <h2>Use a rate appropriate to the task</h2>
+        <p>Exchange rates move over time and can differ between providers. A bank, card network, exchange counter, and market data service may apply different rates, spreads, commissions, or fees. Note the source and time of a rate if you need to reproduce a calculation later.</p>
+        <p>Bivzy's <a href="https://tools.bivzy.com/currency-calculator">currency calculator</a> uses rates that you enter manually; it does not fetch live market data. It supports USD, EUR, GBP, INR, CAD, AUD, and JPY. Confirm that both entered rates use the selected base currency before calculating.</p>
+
+        <div class="callout">The result is a calculation from your inputs, not a live quote or a promise of the amount a bank or payment provider will deliver. Check current rates and provider charges before making a transaction.</div>
+        <a class="tool-link" href="https://tools.bivzy.com/currency-calculator">Convert currency with your own rates</a>
+      </article>
+    </main>
+    <footer class="site-footer"><p>&copy; 2026 Bivzy. <a href="../blog.html">More practical guides</a>.</p></footer>
+  </div>
+</body>
+</html>

@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Understand word, character, sentence, paragraph, and reading-time counts, including why results can differ between writing apps.">
+  <title>How Word and Character Counts Work | Bivzy</title>
+  <link rel="canonical" href="https://bivzy.com/blog/word-counter.html">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Bivzy">
+  <meta property="og:title" content="How Word and Character Counts Work">
+  <meta property="og:description" content="Learn what word counters measure, how reading time is estimated, and why different apps may show different totals.">
+  <meta property="og:url" content="https://bivzy.com/blog/word-counter.html">
+  <meta name="twitter:card" content="summary">
+  <meta name="twitter:title" content="How Word and Character Counts Work">
+  <meta name="twitter:description" content="Learn what word counters measure, how reading time is estimated, and why different apps may show different totals.">
+  <link rel="stylesheet" href="../assets/css/blog-article.css">
+</head>
+<body>
+  <div class="container">
+    <header class="site-header">
+      <a class="logo" href="../index.html">Bivzy</a>
+      <nav aria-label="Main navigation">
+        <a href="../index.html">Home</a>
+        <a href="../projects.html">Products</a>
+        <a href="../blog.html">Blog</a>
+        <a href="../about.html">About Us</a>
+      </nav>
+    </header>
+    <main>
+      <nav class="breadcrumbs" aria-label="Breadcrumb">
+        <a href="../index.html">Home</a> &rsaquo; <a href="../blog.html">Blog</a> &rsaquo; Word Counter
+      </nav>
+      <article>
+        <p class="article-meta">Writing · Productivity · Published <time datetime="2026-12-28">December 28, 2026</time></p>
+        <h1>How Word and Character Counts Work</h1>
+        <p class="lede">Word counts are useful for drafts, assignments, and content limits, but there is no single counting rule used by every app. Here is what to check before you rely on a total.</p>
+
+        <h2>How a word count is usually calculated</h2>
+        <p>A word counter identifies groups of letters or numbers as words, sometimes keeping an apostrophe inside a word such as “don't.” Other writing apps may split hyphenated words, contractions, or symbols differently. If an assignment or publisher specifies its own rule, use that rule rather than assuming every counter will match.</p>
+        <p>Bivzy's browser word counter counts sequences of Unicode letters and numbers, with common straight and curly apostrophes permitted within a word. It updates as text changes, so you can check a draft while editing.</p>
+
+        <h2>Characters with and without whitespace</h2>
+        <p>The character total includes the text's spaces, line breaks, punctuation, and letters. The “No spaces” total excludes whitespace, including tabs and line breaks. This distinction is useful when checking a field limit, but platforms can define their own treatment of emojis, combined characters, and line endings.</p>
+        <p>In JavaScript, the underlying string length counts UTF-16 code units. Some visual characters, such as certain emoji, use more than one code unit. That means a technical character count may not always match the number of symbols a person sees.</p>
+
+        <h2>Sentences, paragraphs, and estimated reading time</h2>
+        <p>Sentence totals are estimated from sentence-ending punctuation. Paragraphs are separated by blank lines. These are practical text statistics, not a grammar analysis: abbreviations, decimals, headings, and unusual punctuation can affect the count.</p>
+        <p>Reading time is estimated using a pace of 200 words per minute and rounded up to a whole minute. It helps compare draft length, but an individual reader's pace depends on the subject, language, and reading context.</p>
+
+        <h2>Count text without uploading it</h2>
+        <p>For a quick live count, paste or type into the <a href="https://tools.bivzy.com/word-counter">Bivzy Word Counter</a>. The count is calculated in your browser; the text is not uploaded to a Bivzy server.</p>
+        <div class="callout">A word counter can help with editing, but always check the official limit and counting rules of the destination platform, application, or assignment.</div>
+        <a class="tool-link" href="https://tools.bivzy.com/word-counter">Count words and characters</a>
+      </article>
+    </main>
+    <footer class="site-footer"><p>&copy; 2026 Bivzy. <a href="../blog.html">More practical guides</a>.</p></footer>
+  </div>
+</body>
+</html>

@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Learn how inclusive random integer ranges work, why duplicate results can occur, and when a general-purpose generator is not enough.">
+  <title>How Random Number Ranges Work | Bivzy</title>
+  <link rel="canonical" href="https://bivzy.com/blog/random-number-generator.html">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Bivzy">
+  <meta property="og:title" content="How Random Number Ranges Work">
+  <meta property="og:description" content="Understand inclusive bounds, independent draws, duplicate values, and the limits of a general-purpose random number tool.">
+  <meta property="og:url" content="https://bivzy.com/blog/random-number-generator.html">
+  <meta name="twitter:card" content="summary">
+  <meta name="twitter:title" content="How Random Number Ranges Work">
+  <meta name="twitter:description" content="Understand inclusive bounds, independent draws, duplicate values, and the limits of a general-purpose random number tool.">
+  <link rel="stylesheet" href="../assets/css/blog-article.css">
+</head>
+<body>
+  <div class="container">
+    <header class="site-header">
+      <a class="logo" href="../index.html">Bivzy</a>
+      <nav aria-label="Main navigation">
+        <a href="../index.html">Home</a>
+        <a href="../projects.html">Products</a>
+        <a href="../blog.html">Blog</a>
+        <a href="../about.html">About Us</a>
+      </nav>
+    </header>
+    <main>
+      <nav class="breadcrumbs" aria-label="Breadcrumb">
+        <a href="../index.html">Home</a> &rsaquo; <a href="../blog.html">Blog</a> &rsaquo; Random Numbers
+      </nav>
+      <article>
+        <p class="article-meta">Developer Tools · Math · Published <time datetime="2026-12-28">December 28, 2026</time></p>
+        <h1>How Random Number Ranges Work</h1>
+        <p class="lede">A random integer generator needs a clear range and a clear rule about whether the endpoints are included. Understanding both helps prevent off-by-one errors and unexpected duplicates.</p>
+
+        <h2>Inclusive and exclusive bounds</h2>
+        <p>An inclusive range includes its minimum and maximum. For example, the integers from 1 through 6 include six possible values. Some programming APIs instead use an exclusive upper bound, which includes the minimum but stops before the maximum. Always check the convention of the tool or function you are using.</p>
+        <p>For a fair die simulation, the desired outcomes are 1, 2, 3, 4, 5, and 6. A range that accidentally excludes 6 would not model a standard die correctly.</p>
+
+        <h2>Why repeated values can appear</h2>
+        <p>When each draw is independent, a generated list can contain duplicates. If you draw twice from 1 through 6, the second result can match the first. This is expected for sampling with replacement. If you need a list with no duplicates, use a shuffle or a sampling method that removes each chosen value from the remaining set.</p>
+        <p>The number of possible outcomes also affects how surprising a repeat is. A small range produces repeats more often than a very large range, especially as the number of draws grows.</p>
+
+        <h2>Randomness and appropriate uses</h2>
+        <p>Bivzy's <a href="https://tools.bivzy.com/random-number-generator">random number generator</a> uses the browser cryptography API and selects whole numbers between inclusive bounds. You can request from 1 to 100 results at once. The browser's secure random API is preferable to a general-purpose simulation random function when unpredictability matters.</p>
+        <p>However, a general web tool is not an audited drawing, gambling, regulated lottery, or security protocol. For those uses, follow the applicable rules and use a reviewed process designed for that purpose. Keep the range and duplicate policy explicit so everyone understands how results were selected.</p>
+
+        <h2>Check your inputs before generating</h2>
+        <ol>
+          <li>Confirm that the lower bound is not greater than the upper bound.</li>
+          <li>Decide whether each endpoint should be included.</li>
+          <li>Choose how many draws you need and whether duplicates are allowed.</li>
+        </ol>
+        <a class="tool-link" href="https://tools.bivzy.com/random-number-generator">Generate random whole numbers</a>
+      </article>
+    </main>
+    <footer class="site-footer"><p>&copy; 2026 Bivzy. <a href="../blog.html">More practical guides</a>.</p></footer>
+  </div>
+</body>
+</html>
