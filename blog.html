@@ -3,13 +3,13 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <meta name="description" content="Practical guides to GST invoicing, webhook testing, JSON formatting, and .NET developer tools from Bivzy." />
-  <title>Bivzy Blog: GST Invoices, Webhooks &amp; Developer Tools</title>
+  <meta name="description" content="Practical guides to Bivzy's JSON and SQL formatters, code converters, browser-based developer utilities, GST invoicing, and webhook testing." />
+  <title>Bivzy Blog: Developer Tools, GST Invoices &amp; Webhooks</title>
   <link rel="canonical" href="https://bivzy.com/blog.html">
   <meta property="og:type" content="article">
   <meta property="og:site_name" content="Bivzy">
-  <meta property="og:title" content="Bivzy Blog: GST Invoices, Webhooks &amp; Developer Tools">
-  <meta property="og:description" content="Practical guides to GST invoicing, webhook testing, JSON formatting, and .NET developer tools from Bivzy.">
+  <meta property="og:title" content="Bivzy Blog: Developer Tools, GST Invoices &amp; Webhooks">
+  <meta property="og:description" content="Practical guides to Bivzy's JSON and SQL formatters, code converters, browser-based developer utilities, GST invoicing, and webhook testing.">
   <meta property="og:url" content="https://bivzy.com/blog.html">
   <meta name="twitter:card" content="summary">
   <style>
@@ -201,6 +201,15 @@
       <nav class="article-index" aria-label="Articles">
         <a href="#free-json-formatter">Free JSON Formatter Online</a>
         <a href="#json-to-csharp">How to Convert JSON to C# Classes</a>
+        <a href="#sql-formatter-guide">How to Format SQL Queries</a>
+        <a href="#json-validator-guide">How to Validate JSON</a>
+        <a href="#jwt-decoder-guide">How to Decode a JWT</a>
+        <a href="#guid-generator-guide">Generate GUIDs and UUIDs</a>
+        <a href="#base64-guide">How to Encode and Decode Base64</a>
+        <a href="#password-generator-guide">How to Generate a Strong Password</a>
+        <a href="#qr-code-guide">Create and Check a QR Code</a>
+        <a href="#timestamp-converter-guide">Convert Unix Timestamps</a>
+        <a href="#regex-tester-guide">How to Test a Regular Expression</a>
         <a href="#gst-invoice-guide">A Practical Guide to Creating GST Invoices</a>
         <a href="#webhook-testing-guide">How to Test and Debug Webhooks</a>
       </nav>
@@ -420,6 +429,325 @@
           records; avoid sending real credentials or personal information to a debugging endpoint.
         </div>
         <a class="tool-link" href="https://hooks.bivzy.com">Inspect a webhook with Bivzy Hooks</a>
+      </article>
+
+      <article id="sql-formatter-guide">
+        <p class="article-meta">Developer Tools · SQL</p>
+        <h2>How to Format SQL Queries for Easier Review</h2>
+        <p>
+          SQL often starts as a short query and grows as joins, filters, and nested expressions are added.
+          Consistent indentation and line breaks make that structure easier to scan during debugging, code
+          review, and maintenance. Formatting changes presentation; it does not explain what a query does or
+          prove that it is correct.
+        </p>
+
+        <h3>Make query structure easier to follow</h3>
+        <p>
+          Put major clauses such as <code>SELECT</code>, <code>FROM</code>, <code>JOIN</code>, and
+          <code>WHERE</code> on separate lines. Place selected columns and conditions on their own lines when
+          that helps reviewers compare them. For example, a compact query can be expanded into a layout where
+          its joins and filters are visible at a glance.
+        </p>
+        <pre><code>SELECT o.id, c.name
+FROM orders o
+JOIN customers c ON c.id = o.customer_id
+WHERE o.status = 'open';</code></pre>
+
+        <h3>Format with the right SQL dialect</h3>
+        <ol>
+          <li>Open the <a href="https://format.bivzy.com/sql-formatter">Bivzy SQL Formatter</a>.</li>
+          <li>Paste a query or import a SQL file.</li>
+          <li>Select the dialect used by your database, such as PostgreSQL, MySQL, SQLite, or T-SQL.</li>
+          <li>Format the query, then review and copy or download the result.</li>
+        </ol>
+        <p>
+          SQL syntax varies between database engines. Choosing the matching dialect helps the formatter handle
+          dialect-specific syntax appropriately, but it is not a substitute for running the query against the
+          intended database.
+        </p>
+
+        <div class="callout">
+          Review formatted SQL before executing it, especially if it changes a database. Formatting does not
+          validate permissions, performance, or the effect of a statement.
+        </div>
+        <a class="tool-link" href="https://format.bivzy.com/sql-formatter">Format a SQL query</a>
+      </article>
+
+      <article id="json-validator-guide">
+        <p class="article-meta">Developer Tools · JSON</p>
+        <h2>How to Validate JSON and Find Syntax Errors</h2>
+        <p>
+          A JSON document can look nearly correct and still fail to parse because of a missing comma, an
+          unmatched bracket, or a value written in the wrong form. Validating JSON checks whether its text
+          follows JSON syntax before you use it in a configuration file, request, or API response.
+        </p>
+
+        <h3>Common causes of invalid JSON</h3>
+        <ul>
+          <li>Property names and string values need double quotes.</li>
+          <li>Trailing commas are not allowed after the last object property or array item.</li>
+          <li>Use lowercase <code>true</code>, <code>false</code>, and <code>null</code>.</li>
+          <li>Check that braces and brackets are paired and nested in the right order.</li>
+        </ul>
+        <p>
+          For example, <code>{ "enabled": true }</code> is valid JSON, while
+          <code>{ enabled: True, }</code> is not: the property name is unquoted, the boolean is capitalized,
+          and there is a trailing comma.
+        </p>
+
+        <h3>Validate and inspect the formatted result</h3>
+        <ol>
+          <li>Open the <a href="https://format.bivzy.com/json-validator">Bivzy JSON Validator</a>.</li>
+          <li>Paste your JSON text into the editor.</li>
+          <li>Choose Format / Beautify and review either the readable output or the syntax error.</li>
+          <li>Correct the input and validate it again before using it.</li>
+        </ol>
+        <p>
+          A syntax check confirms that JSON can be parsed; it does not check whether the data matches an API
+          schema or contains the values your application expects. For that, validate the parsed data against
+          the relevant contract as well.
+        </p>
+
+        <div class="callout">
+          Bivzy Format processes JSON in your browser. Still avoid pasting sensitive production data into
+          tools unless you are authorized to handle it.
+        </div>
+        <a class="tool-link" href="https://format.bivzy.com/json-validator">Validate JSON online</a>
+      </article>
+
+      <article id="jwt-decoder-guide">
+        <p class="article-meta">Developer Tools · Authentication · JWT</p>
+        <h2>How to Decode a JWT Without Confusing It with Verification</h2>
+        <p>
+          A JSON Web Token (JWT) is often used to carry claims between an identity provider and an application.
+          When troubleshooting an integration, decoding its header and payload can help you inspect fields such
+          as the algorithm, issuer, subject, and expiration time.
+        </p>
+
+        <h3>Read the token's parts</h3>
+        <p>
+          A typical signed compact JWT has three dot-separated parts: a Base64URL-encoded header, a
+          Base64URL-encoded payload, and a signature. The first two parts can be decoded into JSON for
+          inspection. Base64URL is an encoding, not encryption, so a typical token's claims should not be
+          treated as confidential.
+        </p>
+        <ol>
+          <li>Open the <a href="https://format.bivzy.com/jwt-decoder">Bivzy JWT Decoder</a>.</li>
+          <li>Paste a compact JWT and select Decode token.</li>
+          <li>Review the displayed header and payload as untrusted data.</li>
+        </ol>
+
+        <h3>Decoding does not establish trust</h3>
+        <p>
+          Reading claims does not verify the signature, prove who issued the token, or check whether it has
+          expired. An application must verify the signature with the expected key and algorithm and validate
+          relevant claims, such as issuer and audience, using its trusted authentication library and policy.
+        </p>
+
+        <div class="callout">
+          Use test tokens where possible. Treat real access tokens as credentials, and do not share or paste
+          them into tools unless you are authorized to handle them. Bivzy decodes in the browser but does not
+          verify signatures.
+        </div>
+        <a class="tool-link" href="https://format.bivzy.com/jwt-decoder">Decode a JWT header and payload</a>
+      </article>
+
+      <article id="guid-generator-guide">
+        <p class="article-meta">Developer Tools · UUID · GUID</p>
+        <h2>Generate GUIDs and UUIDs for Development</h2>
+        <p>
+          Applications often need identifiers for test records, API examples, or development fixtures. UUID
+          and GUID are commonly used names for the same 128-bit identifier concept; .NET uses the
+          <code>Guid</code> type, while UUID is the term used by the standards.
+        </p>
+
+        <h3>When a random version 4 identifier is useful</h3>
+        <p>
+          Version 4 UUIDs are generated using random data and are useful when you need identifiers without
+          maintaining a central counter. The expected text representation contains hexadecimal characters in
+          an 8-4-4-4-12 pattern. Check the version and representation required by your database or API before
+          using an identifier.
+        </p>
+        <ol>
+          <li>Open the <a href="https://format.bivzy.com/guid-generator">Bivzy GUID Generator</a>.</li>
+          <li>Choose a count from 1 to 100.</li>
+          <li>Generate the values, then copy them into test data or your development workflow.</li>
+        </ol>
+        <p>
+          The generator uses the browser's cryptographically secure random-number generator and creates the
+          values locally. A random identifier is not an authorization mechanism, password policy, or guarantee
+          of uniqueness in every possible system.
+        </p>
+
+        <div class="callout">
+          Use the identifier scheme your application expects. Do not rely on an identifier being secret or
+          use it in place of access-control checks.
+        </div>
+        <a class="tool-link" href="https://format.bivzy.com/guid-generator">Generate GUIDs online</a>
+      </article>
+
+      <article id="base64-guide">
+        <p class="article-meta">Developer Tools · Encoding · Base64</p>
+        <h2>How to Encode and Decode Base64 Text</h2>
+        <p>
+          Base64 represents bytes using a text-safe alphabet. Developers encounter it in data interchange,
+          encoded file content, and debugging output. Encoding can make binary data easier to carry through
+          text-based systems, but it does not make that data private.
+        </p>
+
+        <h3>Encode or decode a value</h3>
+        <ol>
+          <li>Open the <a href="https://format.bivzy.com/base64-encoder">Bivzy Base64 Encoder / Decoder</a>.</li>
+          <li>Choose Encode to convert text to Base64, or Decode to read a Base64 text value.</li>
+          <li>Enter the value, run the conversion, and copy the result.</li>
+        </ol>
+        <p>
+          For example, the text <code>Hello</code> encodes to <code>SGVsbG8=</code>. Decoding reverses that
+          transformation when the input contains valid Base64 representing supported text.
+        </p>
+
+        <h3>Base64 is not encryption</h3>
+        <p>
+          Anyone who has a Base64 value can decode it. Do not use Base64 to protect passwords, API keys, or
+          personal data. If information must remain confidential, use an appropriate encryption design and
+          manage its keys securely.
+        </p>
+
+        <div class="callout">
+          Bivzy performs conversions in your browser. Be mindful of sensitive data whenever you copy or move
+          values between tools and systems.
+        </div>
+        <a class="tool-link" href="https://format.bivzy.com/base64-encoder">Encode or decode Base64</a>
+      </article>
+
+      <article id="password-generator-guide">
+        <p class="article-meta">Developer Tools · Security · Passwords</p>
+        <h2>How to Generate a Strong, Unique Password</h2>
+        <p>
+          Reusing passwords makes one account's breach more likely to affect others. A password generator can
+          create a random value for a new account, while a password manager helps store and use a different
+          password for every service.
+        </p>
+
+        <h3>Choose a length and character set</h3>
+        <p>
+          Bivzy's generator lets you choose a length from 8 to 128 characters and select lowercase letters,
+          uppercase letters, numbers, and symbols. Use the longest password the service accepts, while
+          checking that its password rules allow the character types you select.
+        </p>
+        <ol>
+          <li>Open the <a href="https://format.bivzy.com/password-generator">Bivzy Password Generator</a>.</li>
+          <li>Set the length and choose the character groups to include.</li>
+          <li>Generate a password and save it directly in a trusted password manager.</li>
+        </ol>
+        <p>
+          The password is generated in the browser with cryptographically secure randomness. It is not a
+          substitute for multi-factor authentication or passkeys where those options are available.
+        </p>
+
+        <div class="callout">
+          Use each password for one account only. Avoid sharing it in messages, committing it to source
+          control, or leaving it in an unprotected document.
+        </div>
+        <a class="tool-link" href="https://format.bivzy.com/password-generator">Generate a password</a>
+      </article>
+
+      <article id="qr-code-guide">
+        <p class="article-meta">Developer Tools · QR Codes</p>
+        <h2>Create a QR Code and Check It Before Sharing</h2>
+        <p>
+          A QR code stores text that a compatible camera or scanner can read. It is commonly used to make a
+          website link or short piece of information easier to open on a phone. A QR code does not make its
+          destination trustworthy; a person scanning it should still know where the link leads.
+        </p>
+
+        <h3>Generate and verify the code</h3>
+        <ol>
+          <li>Open the <a href="https://format.bivzy.com/qr-code-generator">Bivzy QR Code Generator</a>.</li>
+          <li>Enter a URL or text and generate the code.</li>
+          <li>Download the PNG image and scan it with a phone or QR reader.</li>
+          <li>Confirm that the decoded content is correct and that any link uses the intended destination.</li>
+        </ol>
+        <p>
+          Short, accurate content is easier to share and less likely to be mistyped before generation. If a
+          printed code will be used at an event or in a public place, test the actual print at its intended
+          size and distance before distributing it.
+        </p>
+
+        <div class="callout">
+          QR codes can encode unexpected or unsafe URLs. Verify the destination yourself and make it clear to
+          people where a code will take them.
+        </div>
+        <a class="tool-link" href="https://format.bivzy.com/qr-code-generator">Create a QR code</a>
+      </article>
+
+      <article id="timestamp-converter-guide">
+        <p class="article-meta">Developer Tools · Dates · Unix Time</p>
+        <h2>Convert Unix Timestamps to Readable Dates</h2>
+        <p>
+          Logs and APIs often represent time as a Unix timestamp: a numeric count from the Unix epoch,
+          1970-01-01T00:00:00Z. A frequent debugging mistake is treating milliseconds as seconds, or seconds
+          as milliseconds, which shifts the resulting date dramatically.
+        </p>
+
+        <h3>Choose the direction and unit</h3>
+        <ol>
+          <li>Open the <a href="https://format.bivzy.com/unix-timestamp-converter">Bivzy Unix Timestamp Converter</a>.</li>
+          <li>Select Timestamp to date or Date to timestamp.</li>
+          <li>Choose seconds or milliseconds to match the source or destination system.</li>
+          <li>Enter the value and review the converted result.</li>
+        </ol>
+        <p>
+          For example, <code>1700000000</code> in seconds represents the same moment as
+          <code>1700000000000</code> in milliseconds. The tool displays the date result in ISO format with a
+          UTC marker. When converting a date entered through a local date-and-time field, account for the
+          browser's local time zone.
+        </p>
+
+        <h3>Check timezone assumptions</h3>
+        <p>
+          A Unix timestamp identifies a moment relative to UTC, while logs and user interfaces may display
+          that moment in local time. Compare values in a consistent timezone and confirm the unit expected by
+          the API, database, or programming language you are debugging.
+        </p>
+
+        <a class="tool-link" href="https://format.bivzy.com/unix-timestamp-converter">Convert a Unix timestamp</a>
+      </article>
+
+      <article id="regex-tester-guide">
+        <p class="article-meta">Developer Tools · Regular Expressions · Testing</p>
+        <h2>How to Test a Regular Expression Against Sample Text</h2>
+        <p>
+          Regular expressions describe patterns in text and are used for tasks such as finding identifiers,
+          extracting values, and checking input formats. A small test can reveal whether a pattern matches
+          the cases you expect before you put it into application code.
+        </p>
+
+        <h3>Build and test a pattern</h3>
+        <ol>
+          <li>Open the <a href="https://format.bivzy.com/regex-tester">Bivzy Regex Tester</a>.</li>
+          <li>Enter a JavaScript regular-expression pattern and any flags, such as <code>g</code> for repeated matches.</li>
+          <li>Paste representative test text and select Test expression.</li>
+          <li>Review each match, its position, and any capture groups.</li>
+        </ol>
+        <p>
+          For example, <code>\b\w+\b</code> can find word-like sequences in a short sample. Add cases with
+          punctuation, empty values, and unexpected characters to see where the pattern behaves differently
+          from your assumptions.
+        </p>
+
+        <h3>Test more than the happy path</h3>
+        <p>
+          A successful match only shows that the pattern matched the supplied sample. Test realistic valid
+          inputs and edge cases, and confirm the expression's syntax and behavior in the same programming
+          language that will run it. Regular-expression features can differ between runtimes.
+        </p>
+
+        <div class="callout">
+          Bivzy's tester uses the browser's JavaScript regular-expression behavior and processes sample text
+          locally. Avoid using real secrets or sensitive personal data as test input.
+        </div>
+        <a class="tool-link" href="https://format.bivzy.com/regex-tester">Test a regular expression</a>
       </article>
     </main>
 
