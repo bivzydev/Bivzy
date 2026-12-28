@@ -3,13 +3,13 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <meta name="description" content="Practical guides to Bivzy's JSON and SQL formatters, code converters, browser-based developer utilities, GST invoicing, and webhook testing." />
-  <title>Bivzy Blog: Developer Tools, GST Invoices &amp; Webhooks</title>
+  <meta name="description" content="Practical guides to developer tools, browser-based calculators and utilities, GST invoicing, and webhook testing from Bivzy." />
+  <title>Bivzy Blog: Developer Tools, Calculators &amp; Guides</title>
   <link rel="canonical" href="https://bivzy.com/blog.html">
   <meta property="og:type" content="article">
   <meta property="og:site_name" content="Bivzy">
-  <meta property="og:title" content="Bivzy Blog: Developer Tools, GST Invoices &amp; Webhooks">
-  <meta property="og:description" content="Practical guides to Bivzy's JSON and SQL formatters, code converters, browser-based developer utilities, GST invoicing, and webhook testing.">
+  <meta property="og:title" content="Bivzy Blog: Developer Tools, Calculators &amp; Guides">
+  <meta property="og:description" content="Practical guides to developer tools, browser-based calculators and utilities, GST invoicing, and webhook testing from Bivzy.">
   <meta property="og:url" content="https://bivzy.com/blog.html">
   <meta name="twitter:card" content="summary">
   <style>
@@ -195,7 +195,7 @@
     <main>
       <section class="page-intro">
         <h1>Bivzy Developer Blog</h1>
-        <p>Practical guides for everyday business workflows and developer tools.</p>
+        <p>Practical guides for developer tools, browser-based calculators, everyday utilities, and business workflows.</p>
       </section>
 
       <nav class="article-index" aria-label="Articles">
@@ -210,6 +210,15 @@
         <a href="#qr-code-guide">Create and Check a QR Code</a>
         <a href="#timestamp-converter-guide">Convert Unix Timestamps</a>
         <a href="#regex-tester-guide">How to Test a Regular Expression</a>
+        <a href="blog/age-calculator.html">How to Calculate Age in Years, Months, and Days</a>
+        <a href="blog/percentage-calculator.html">How to Calculate Percentages and Percentage Change</a>
+        <a href="blog/emi-calculator.html">How EMI Is Calculated: Formula and Example</a>
+        <a href="blog/word-counter.html">How Word and Character Counts Work</a>
+        <a href="blog/unit-converter.html">How to Convert Common Units</a>
+        <a href="blog/currency-calculator.html">How to Convert Currency With a Manual Rate</a>
+        <a href="blog/color-palette-generator.html">How to Build a Useful Color Palette</a>
+        <a href="blog/text-case-converter.html">Text Case Styles for Writing and Code</a>
+        <a href="blog/random-number-generator.html">How Random Number Ranges Work</a>
         <a href="#gst-invoice-guide">A Practical Guide to Creating GST Invoices</a>
         <a href="#webhook-testing-guide">How to Test and Debug Webhooks</a>
       </nav>
@@ -532,7 +541,7 @@ WHERE o.status = 'open';</code></pre>
           treated as confidential.
         </p>
         <ol>
-          <li>Open the <a href="https://format.bivzy.com/jwt-decoder">Bivzy JWT Decoder</a>.</li>
+          <li>Open the <a href="https://tools.bivzy.com/jwt-decoder">Bivzy JWT Decoder</a>.</li>
           <li>Paste a compact JWT and select Decode token.</li>
           <li>Review the displayed header and payload as untrusted data.</li>
         </ol>
@@ -549,7 +558,7 @@ WHERE o.status = 'open';</code></pre>
           them into tools unless you are authorized to handle them. Bivzy decodes in the browser but does not
           verify signatures.
         </div>
-        <a class="tool-link" href="https://format.bivzy.com/jwt-decoder">Decode a JWT header and payload</a>
+        <a class="tool-link" href="https://tools.bivzy.com/jwt-decoder">Decode a JWT header and payload</a>
       </article>
 
       <article id="guid-generator-guide">
@@ -569,7 +578,7 @@ WHERE o.status = 'open';</code></pre>
           using an identifier.
         </p>
         <ol>
-          <li>Open the <a href="https://format.bivzy.com/guid-generator">Bivzy GUID Generator</a>.</li>
+          <li>Open the <a href="https://tools.bivzy.com/guid-generator">Bivzy GUID Generator</a>.</li>
           <li>Choose a count from 1 to 100.</li>
           <li>Generate the values, then copy them into test data or your development workflow.</li>
         </ol>
@@ -583,7 +592,7 @@ WHERE o.status = 'open';</code></pre>
           Use the identifier scheme your application expects. Do not rely on an identifier being secret or
           use it in place of access-control checks.
         </div>
-        <a class="tool-link" href="https://format.bivzy.com/guid-generator">Generate GUIDs online</a>
+        <a class="tool-link" href="https://tools.bivzy.com/guid-generator">Generate GUIDs online</a>
       </article>
 
       <article id="base64-guide">
@@ -597,7 +606,7 @@ WHERE o.status = 'open';</code></pre>
 
         <h3>Encode or decode a value</h3>
         <ol>
-          <li>Open the <a href="https://format.bivzy.com/base64-encoder">Bivzy Base64 Encoder / Decoder</a>.</li>
+          <li>Open the <a href="https://tools.bivzy.com/base64-encoder">Bivzy Base64 Encoder / Decoder</a>.</li>
           <li>Choose Encode to convert text to Base64, or Decode to read a Base64 text value.</li>
           <li>Enter the value, run the conversion, and copy the result.</li>
         </ol>
@@ -617,7 +626,7 @@ WHERE o.status = 'open';</code></pre>
           Bivzy performs conversions in your browser. Be mindful of sensitive data whenever you copy or move
           values between tools and systems.
         </div>
-        <a class="tool-link" href="https://format.bivzy.com/base64-encoder">Encode or decode Base64</a>
+        <a class="tool-link" href="https://tools.bivzy.com/base64-encoder">Encode or decode Base64</a>
       </article>
 
       <article id="password-generator-guide">
@@ -631,12 +640,12 @@ WHERE o.status = 'open';</code></pre>
 
         <h3>Choose a length and character set</h3>
         <p>
-          Bivzy's generator lets you choose a length from 8 to 128 characters and select lowercase letters,
+          Bivzy's generator lets you choose a length from 8 to 64 characters and select lowercase letters,
           uppercase letters, numbers, and symbols. Use the longest password the service accepts, while
           checking that its password rules allow the character types you select.
         </p>
         <ol>
-          <li>Open the <a href="https://format.bivzy.com/password-generator">Bivzy Password Generator</a>.</li>
+          <li>Open the <a href="https://tools.bivzy.com/password-generator">Bivzy Password Generator</a>.</li>
           <li>Set the length and choose the character groups to include.</li>
           <li>Generate a password and save it directly in a trusted password manager.</li>
         </ol>
@@ -649,7 +658,7 @@ WHERE o.status = 'open';</code></pre>
           Use each password for one account only. Avoid sharing it in messages, committing it to source
           control, or leaving it in an unprotected document.
         </div>
-        <a class="tool-link" href="https://format.bivzy.com/password-generator">Generate a password</a>
+        <a class="tool-link" href="https://tools.bivzy.com/password-generator">Generate a password</a>
       </article>
 
       <article id="qr-code-guide">
@@ -663,7 +672,7 @@ WHERE o.status = 'open';</code></pre>
 
         <h3>Generate and verify the code</h3>
         <ol>
-          <li>Open the <a href="https://format.bivzy.com/qr-code-generator">Bivzy QR Code Generator</a>.</li>
+          <li>Open the <a href="https://tools.bivzy.com/qr-code-generator">Bivzy QR Code Generator</a>.</li>
           <li>Enter a URL or text and generate the code.</li>
           <li>Download the PNG image and scan it with a phone or QR reader.</li>
           <li>Confirm that the decoded content is correct and that any link uses the intended destination.</li>
@@ -678,7 +687,7 @@ WHERE o.status = 'open';</code></pre>
           QR codes can encode unexpected or unsafe URLs. Verify the destination yourself and make it clear to
           people where a code will take them.
         </div>
-        <a class="tool-link" href="https://format.bivzy.com/qr-code-generator">Create a QR code</a>
+        <a class="tool-link" href="https://tools.bivzy.com/qr-code-generator">Create a QR code</a>
       </article>
 
       <article id="timestamp-converter-guide">
@@ -692,7 +701,7 @@ WHERE o.status = 'open';</code></pre>
 
         <h3>Choose the direction and unit</h3>
         <ol>
-          <li>Open the <a href="https://format.bivzy.com/unix-timestamp-converter">Bivzy Unix Timestamp Converter</a>.</li>
+          <li>Open the <a href="https://tools.bivzy.com/unix-timestamp-converter">Bivzy Unix Timestamp Converter</a>.</li>
           <li>Select Timestamp to date or Date to timestamp.</li>
           <li>Choose seconds or milliseconds to match the source or destination system.</li>
           <li>Enter the value and review the converted result.</li>
@@ -711,7 +720,7 @@ WHERE o.status = 'open';</code></pre>
           the API, database, or programming language you are debugging.
         </p>
 
-        <a class="tool-link" href="https://format.bivzy.com/unix-timestamp-converter">Convert a Unix timestamp</a>
+        <a class="tool-link" href="https://tools.bivzy.com/unix-timestamp-converter">Convert a Unix timestamp</a>
       </article>
 
       <article id="regex-tester-guide">
@@ -725,7 +734,7 @@ WHERE o.status = 'open';</code></pre>
 
         <h3>Build and test a pattern</h3>
         <ol>
-          <li>Open the <a href="https://format.bivzy.com/regex-tester">Bivzy Regex Tester</a>.</li>
+          <li>Open the <a href="https://tools.bivzy.com/regex-tester">Bivzy Regex Tester</a>.</li>
           <li>Enter a JavaScript regular-expression pattern and any flags, such as <code>g</code> for repeated matches.</li>
           <li>Paste representative test text and select Test expression.</li>
           <li>Review each match, its position, and any capture groups.</li>
@@ -747,7 +756,7 @@ WHERE o.status = 'open';</code></pre>
           Bivzy's tester uses the browser's JavaScript regular-expression behavior and processes sample text
           locally. Avoid using real secrets or sensitive personal data as test input.
         </div>
-        <a class="tool-link" href="https://format.bivzy.com/regex-tester">Test a regular expression</a>
+        <a class="tool-link" href="https://tools.bivzy.com/regex-tester">Test a regular expression</a>
       </article>
     </main>
 
