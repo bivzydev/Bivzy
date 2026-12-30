@@ -3,7 +3,10 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
-  <title>Page Not Found</title>
+  <meta name="theme-color" content="#121212">
+  <link rel="icon" type="image/png" sizes="48x48" href="/assets/favicon-48.png">
+  <link rel="icon" type="image/x-icon" href="/favicon.ico">
+  <title>Page Not Found | Bivzy</title>
   <style>
     body {
       background-color: #121212;
@@ -16,6 +19,12 @@
       height: 100vh;
       margin: 0;
       text-align: center;
+    }
+
+    header {
+      position: absolute;
+      top: 24px;
+      left: 24px;
     }
 
     h1 {
@@ -39,8 +48,10 @@
       text-decoration: underline;
     }
   </style>
+  <link rel="stylesheet" href="/assets/css/brand.css">
 </head>
 <body>
+  <header><a class="logo" href="/" aria-label="Bivzy home">Bivzy</a></header>
   <h1>404</h1>
   <p>Oops! The page you're looking for doesn't exist.</p>
   <a href="index.html">🔙 Go Back Home</a>

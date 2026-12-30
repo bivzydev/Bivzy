@@ -1,0 +1,22 @@
+header .logo {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  color: #f5f7ff;
+  font-size: 1.35rem;
+  font-weight: 750;
+  letter-spacing: -.04em;
+  text-decoration: none;
+  white-space: nowrap;
+}
+
+header .logo::before {
+  content: "";
+  display: block;
+  flex: 0 0 30px;
+  width: 30px;
+  height: 30px;
+  border: 1px solid #dfe4ee;
+  border-radius: 9px;
+  background: #fff url("/assets/favicon-48.png") center / 26px 26px no-repeat;
+}
