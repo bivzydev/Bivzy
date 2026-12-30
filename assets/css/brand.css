@@ -18,5 +18,5 @@ header .logo::before {
   height: 30px;
   border: 1px solid #dfe4ee;
   border-radius: 9px;
-  background: #fff url("/assets/favicon-48.png") center / 26px 26px no-repeat;
+  background: #fff url("/assets/bivzy-mark.png") center / 26px 26px no-repeat;
 }
